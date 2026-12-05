@@ -10,4 +10,8 @@ for(const text of ['아주 긴 노래 제목은 읽기 좋도록 두 줄로 나�
  title=box.fitTitle(text,840,76,56);assert.equal(title.lines.length,2);
  for(const line of title.lines)assert.ok(ctx.measureText(line).width<=840,'줄이 영역을 넘지 않음');
 }
-console.log('짧은 제목·한 줄 축소·긴 제목 두 줄·띄어쓰기 없는 제목 통과');
+title=box.fitTitle('첫 줄\n둘째 줄',840,76,56);assert.deepEqual([...title.lines],['첫 줄','둘째 줄']);assert.equal(title.size,65);
+title=box.fitTitle('하나\n둘\n셋',840,76,56);assert.deepEqual([...title.lines],['하나','둘 셋']);
+title=box.fitTitle('줄바꿈만\n',840,76,56);assert.equal(title.lines.length,1);
+title=box.fitTitle('짧게\n이번에는둘째줄이아주아주길어서영역을넘어가는경우',840,76,56);assert.equal(title.size,56);for(const line of title.lines)assert.ok(ctx.measureText(line).width<=840);
+console.log('짧은 제목·한 줄 축소·긴 제목 두 줄·띄어쓰기 없는 제목·직접 줄바꿈 통과');
